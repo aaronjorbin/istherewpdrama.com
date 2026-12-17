@@ -30,7 +30,7 @@
         <header>
 		<h1>Is There WP Drama? YES</h1>
           <h2 id="tagline"></h2>
-		  <h2>But don't worry, Collaberative Editing will fix all the drama</h2>
+		  <h2 id="reassurance">But don't worry, Collaberative Editing will fix all the drama</h2>
         </header>
 
         <footer>
@@ -105,6 +105,19 @@
 			let msg = drama.length > 0 ?  drama.pop() : "And it's all you will talk about at WordCamp";
 			document.querySelector('#tagline').innerHTML = msg;
 			return false;
+		}
+
+		// Visitors from Australia get a more practical recommendation.
+		function isAustralia(){
+			try {
+				const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+				return tz.indexOf('Australia/') === 0;
+			} catch (e) {
+				return false;
+			}
+		}
+		if ( isAustralia() ) {
+			document.querySelector('#reassurance').textContent = 'So I think you should get a Pub Lunch';
 		}
 
 		const urlParams = new URLSearchParams(window.location.search);
